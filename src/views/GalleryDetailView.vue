@@ -18,6 +18,15 @@ const getEmbedUrl = (url) => {
     : url
 }
 
+// Fungsi kembali cerdas (Fallback jika history kosong dari link luar)
+const goBack = () => {
+  if (window.history.state && window.history.state.back) {
+    router.back()
+  } else {
+    router.push('/galeri')
+  }
+}
+
 // Ambil data berdasarkan ID dari URL
 const fetchDetail = async () => {
   try {
@@ -46,8 +55,8 @@ onMounted(() => {
 
 <template>
   <div class="max-w-4xl mx-auto px-6 py-16">
-    <!-- Tombol Kembali -->
-    <button @click="router.back()" class="inline-flex items-center text-sm font-semibold text-red-700 dark:text-red-400 hover:underline mb-8">
+    <!-- Tombol Kembali (Diubah dari router.back() langsung menjadi fungsi goBack) -->
+    <button @click="goBack" class="inline-flex items-center text-sm font-semibold text-red-700 dark:text-red-400 hover:underline mb-8">
       &larr; Kembali ke Galeri
     </button>
 
